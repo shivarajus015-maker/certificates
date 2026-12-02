@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಶಾಲಾ ಸರ್ಟಿಫಿಕೇಟ್ ತಯಾರಕ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #eef2f7; text-align: center; padding: 20px; }
+        .box { max-width: 650px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h2 { color: #1a365d; }
+        input, select { width: 92%; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 15px; }
+        .btn-group { margin-top: 15px; display: flex; justify-content: center; gap: 10px; }
+        button { padding: 12px 20px; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .preview-btn { background-color: #2b6cb0; color: white; }
+        .download-btn { background-color: #2f855a; color: white; }
+        canvas { max-width: 100%; margin-top: 20px; border: 2px solid #cbd5e0; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ - ಸರ್ಟಿಫಿಕೇಟ್ ತಯಾರಕ</h2>
+    <p>ಕೆಳಗಿನ ವಿವರಗಳನ್ನು ತುಂಬಿ, ಪ್ರಿವ್ಯೂ ನೋಡಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ:</p>
+
+    <input type="text" id="schoolName" placeholder="ಶಾಲೆಯ ಹೆಸರು (ಉದಾ: GHPS Mysuru)" oninput="drawCertificate()">
+    <input type="text" id="studentName" placeholder="ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು (ಉದಾ: Rohan Kumar)" oninput="drawCertificate()">
+    <input type="text" id="studentClass" placeholder="ತರಗತಿ (ಉದಾ: 7th Standard)" oninput="drawCertificate()">
+    
+    <select id="prizePosition" onchange="drawCertificate()">
+        <option value="First Prize (ಪ್ರಥಮ ಬಹುಮಾನ)">First Prize (ಪ್ರಥಮ ಬಹುಮಾನ)</option>
+        <option value="Second Prize (ದ್ವಿತೀಯ ಬಹುಮಾನ)">Second Prize (ದ್ವಿತೀಯ ಬಹುಮಾನ)</option>
+        <option value="Third Prize (ತೃತೀಯ ಬಹುಮಾನ)">Third Prize (ತೃತೀಯ ಬಹುಮಾನ)</option>
+        <option value="Participation (ಭಾಗವಹಿಸುವಿಕೆ)">Participation (ಭಾಗವಹಿಸುವಿಕೆ)</option>
+    </select>
+
+    <input type="text" id="teacherName" placeholder="ಶಿಕ್ಷಕರ ಹೆಸರು (Teacher Name)" oninput="drawCertificate()">
+    <input type="text" id="principalName" placeholder="ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಹೆಸರು (Principal Name)" oninput="drawCertificate()">
+
+    <div class="btn-group">
+        <button class="preview-btn" onclick="drawCertificate()">ಪ್ರಿವ್ಯೂ ನೋಡಿ (Preview)</button>
+        <button class="download-btn" onclick="downloadCertificate()">ಡೌನ್‌ಲೋಡ್ (Download PNG)</button>
+    </div>
+
+    <canvas id="certCanvas"></canvas>
+</div>
+
+<script>
+    const canvas = document.getElementById('certCanvas');
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    img.src = 'design1.jpg'; // ಇಲ್ಲಿ design1.jpg ಎಂದು ಬದಲಾಯಿಸಲಾಗಿದೆ
+
+    img.onload = function() {
+        drawCertificate();
+    };
+
+    function drawCertificate() {
+        if (!img.complete) return;
+        
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+
+        const school = document.getElementById('schoolName').value || "School Name";
+        const student = document.getElementById('studentName').value || "Student Name";
+        const sClass = document.getElementById('studentClass').value || "Class";
+        const prize = document.getElementById('prizePosition').value;
+        const teacher = document.getElementById('teacherName').value || "Teacher Name";
+        const principal = document.getElementById('principalName').value || "Principal Name";
+
+        ctx.textAlign = "center";
+
+        // 1. ಶಾಲೆಯ ಹೆಸರು
+        ctx.fillStyle = "#1a365d";
+        ctx.font = "bold 42px Georgia";
+        ctx.fillText(school, canvas.width / 2, canvas.height * 0.43);
+
+        // 2. ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು
+        ctx.fillStyle = "#b7791f";
+        ctx.font = "bold italic 68px Georgia";
+        ctx.fillText(student, canvas.width / 2, canvas.height * 0.55);
+
+        // 3. ತರಗತಿ ಮತ್ತು ಬಹುಮಾನದ ಸ್ಥಾನ
+        ctx.fillStyle = "#2d3748";
+        ctx.font = "bold 36px Arial";
+        ctx.fillText("Class: " + sClass + "  |  " + prize, canvas.width / 2, canvas.height * 0.64);
+
+        // 4. ಶಿಕ್ಷಕರ ಹೆಸರು
+        ctx.fillStyle = "#1a202c";
+        ctx.font = "bold 32px Arial";
+        ctx.fillText("Teacher: " + teacher, canvas.width * 0.28, canvas.height * 0.83);
+
+        // 5. ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಹೆಸರು
+        ctx.fillText("Principal: " + principal, canvas.width * 0.72, canvas.height * 0.83);
+    }
+
+    function downloadCertificate() {
+        drawCertificate();
+        const student = document.getElementById('studentName').value || "Certificate";
+        const link = document.createElement('a');
+        link.download = student + '_Certificate.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+</script>
+
+</body>
+</html>
